@@ -568,6 +568,10 @@ class GastoSerializer(serializers.ModelSerializer):
             return obj.archivo_comprobante.url
         return obj.url_comprobante or ''
 
+    def validate_monto(self, value):
+        if value is None or value <= 0:
+           raise serializers.ValidationError('El monto debe ser mayor a 0.')
+        return value
  
 
     def validate_fecha(self, value):
