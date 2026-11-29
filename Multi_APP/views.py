@@ -18,6 +18,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 
 from django.conf import settings
 from rest_framework import status, viewsets
+from rest_framework.permissions import AllowAny
 from rest_framework.decorators import api_view, authentication_classes, permission_classes, throttle_classes
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
@@ -416,6 +417,7 @@ class ReportViewSet(BaseSoftDeleteViewSet):
 class GastoViewSet(BaseSoftDeleteViewSet):
     queryset = Gasto.objects.select_related('id_maquina', 'id_contrato').order_by('-fecha')
     serializer_class = GastoSerializer
+    permission_classes = [AllowAny]
     roles_lectura = ('contador',)
     roles_escritura = ()
 
