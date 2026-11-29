@@ -531,8 +531,7 @@ class ReportSerializer(serializers.ModelSerializer):
                 )
             })
 
-        if fin <= ini:
-            raise serializers.ValidationError({"horometro_final": "El horómetro final debe ser strictly mayor al inicial."})
+
         if (fin - ini) > 24:
             raise serializers.ValidationError({"horometro_final": "La jornada no puede superar las 24 horas continuas."})
         if not firmado:
