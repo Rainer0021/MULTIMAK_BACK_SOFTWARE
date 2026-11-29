@@ -450,6 +450,7 @@ class HESViewSet(BaseSoftDeleteViewSet):
 class FacturaViewSet(BaseSoftDeleteViewSet):
     queryset = Factura.objects.all().order_by('-folio')
     serializer_class = FacturaSerializer
+    permission_classes = []
     roles_lectura = ('contador',)
     roles_escritura = ('contador',)
 

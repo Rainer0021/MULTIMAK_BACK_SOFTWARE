@@ -570,9 +570,8 @@ class GastoSerializer(serializers.ModelSerializer):
 
     def validate_monto(self, value):
         if value is None or value <= 0:
-           raise serializers.ValidationError('El monto debe ser mayor a 0.')
+            raise serializers.ValidationError('El monto debe ser mayor a 0.')
         return value
- 
 
     def validate_fecha(self, value):
         if value > hoy_chile():
